@@ -1,4 +1,4 @@
 :HL["/jan-suraksha/_next/static/chunks/21rxbp7_nwgwg.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"WXxpvXoNiFOHg2nRUXxay","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"KisozAYXB5-we7jCcwQ1d","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
