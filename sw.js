@@ -1,22 +1,37 @@
-const CACHE = "jan-suraksha-v1";
+// Network first. Saved pages are used only when there is no internet.
+// Alerts come from another address and are never saved here.
+const CACHE = "nayviko-v1";
 
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener("install", (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    for (const page of ["./", "./guides/", "./sahayak/"]) {
+      try {
+        const res = await fetch(page);
+        if (!res.ok) continue;
+        const html = await res.clone().text();
+        await cache.put(page, res);
+        const files = html.match(/[^"' ]*_next[/]static[/][^"' \\]+[.](css|js|woff2)/g) || [];
+        await Promise.all([...new Set(files)].map((f) => cache.add(f).catch(() => {})));
+      } catch (e) {}
+    }
+    await self.skipWaiting();
+  })());
+});
 
-// Network first, saved copy when offline. The alerts API is never saved.
-self.addEventListener("fetch", (e) => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  if (url.pathname.startsWith("/admin")) return;
-  e.respondWith(
-    fetch(e.request)
-      .then((r) => {
-        if (r.ok) {
-          const copy = r.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
-        }
-        return r;
-      })
-      .catch(() => caches.match(e.request).then((r) => r || Response.error()))
-  );
+self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      const res = await fetch(req);
+      if (res.ok) cache.put(req, res.clone());
+      return res;
+    } catch (e) {
+      return (await cache.match(req, { ignoreSearch: true })) || Response.error();
+    }
+  })());
 });

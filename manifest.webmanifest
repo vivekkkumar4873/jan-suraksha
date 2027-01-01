@@ -1,0 +1,17 @@
+{
+  "name": "JAN NAYVIKO",
+  "short_name": "JAN NAYVIKO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6FAFD",
+  "theme_color": "#1769AA",
+  "icons": [
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
