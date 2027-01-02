@@ -1,4 +1,4 @@
-:HL["/jan-suraksha/_next/static/chunks/35uak29-l3b47.css","style"]
+:HL["/jan-suraksha/_next/static/chunks/3gkeufo52wehi.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"WQOwW1-92abs_h33x1LY5","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"G2qJxXMeU24VJByKCQLZn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
